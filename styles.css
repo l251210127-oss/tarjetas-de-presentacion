@@ -1,0 +1,443 @@
+:root {
+  --bg-white: #FFFFFF;
+  --brand-red: #7A1C1C;
+  --brand-red-alt: #8B1E1E;
+  --text-dark: #111111;
+  --text-muted: #222222;
+  --card-radius: clamp(10px, 2.2vw, 15px);
+  /* Proporción clásica tarjeta de presentación 1.75 : 1 adaptativa */
+  --card-width: min(92vw, 540px);
+  --card-height: calc(var(--card-width) / 1.75);
+}
+
+/* Ajuste para pantallas muy apaisadas (móvil horizontal o ventanas bajas) */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --card-height: min(68vh, 290px);
+    --card-width: calc(var(--card-height) * 1.75);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.stage {
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 32px);
+  gap: clamp(20px, 4vh, 34px);
+}
+
+/* Escena 3D con perspectiva */
+.scene {
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contenedor principal de la tarjeta 3D */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  border-radius: var(--card-radius);
+  will-change: transform;
+  outline: none;
+}
+
+.card:focus-visible {
+  box-shadow: 0 0 0 3px rgba(122, 28, 28, 0.35);
+}
+
+/* Capas internas que forman el canto 3D en rojo vino sólido */
+.card-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  background-color: var(--brand-red);
+  border: 1px solid var(--brand-red-alt);
+  pointer-events: none;
+}
+
+.edge-1 { transform: translateZ(-1px); }
+.edge-2 { transform: translateZ(-2px); }
+.edge-3 { transform: translateZ(-3px); }
+.edge-4 { transform: translateZ(-4px); }
+
+/* Caras frontal y trasera 100% sólidas sin desvanecido blanco */
+.card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-white);
+  border-radius: var(--card-radius);
+  border: 1.5px solid #D9D9D9;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.08),
+    0 3px 8px rgba(122, 28, 28, 0.08);
+}
+
+.card-front {
+  transform: translateZ(0.5px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 5.2% 4.5% 0;
+}
+
+.card-back {
+  transform: rotateY(180deg) translateZ(4.5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5%;
+}
+
+/* Encabezado de marca */
+.brand-header {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  padding-top: 2.8%;
+  padding-left: 2.8%;
+  gap: 2.2%;
+}
+
+.logo-box {
+  position: relative;
+  width: 35.5%;
+  aspect-ratio: 1.95 / 1;
+  background-color: var(--brand-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5% 4.5%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Trama binaria sutil en el fondo del cuadro rojo */
+.binary-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.65) 1px, transparent 1px);
+  background-size: 6px 6px;
+  pointer-events: none;
+}
+
+.fre-svg {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  height: auto;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 0.5%;
+  min-width: 0;
+}
+
+.vidence-word {
+  font-size: clamp(1.35rem, 5.4vw, 2.15rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--text-dark);
+}
+
+.tagline {
+  margin-top: clamp(3px, 0.8vw, 6px);
+  font-size: clamp(0.46rem, 1.65vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+/* Cuerpo inferior frontal */
+.front-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-left: 6.5%;
+  gap: 3%;
+  flex: 1;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  height: 100%;
+  flex: 1;
+  padding-bottom: 2%;
+}
+
+.person-name {
+  font-size: clamp(0.68rem, 2.45vw, 0.96rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.25;
+}
+
+.person-role {
+  font-size: clamp(0.56rem, 1.95vw, 0.78rem);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.contact-details {
+  margin-top: clamp(8px, 2.4vw, 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.contact-link {
+  font-size: clamp(0.52rem, 1.85vw, 0.74rem);
+  font-weight: 400;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+  color: var(--brand-red);
+  text-decoration: underline;
+}
+
+/* Contenedores QR interactivos */
+.qr-column-front {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.qr-interactive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  padding: clamp(4px, 1vw, 7px);
+  border-radius: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.qr-interactive:hover,
+.qr-interactive:focus-visible {
+  transform: scale(1.05);
+  background-color: rgba(122, 28, 28, 0.05);
+}
+
+.qr-frame {
+  width: clamp(58px, 17.5vw, 102px);
+  height: clamp(58px, 17.5vw, 102px);
+  background-color: var(--bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-frame-back {
+  width: clamp(74px, 21vw, 122px);
+  height: clamp(74px, 21vw, 122px);
+}
+
+.qr-frame img,
+.qr-frame canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.qr-label {
+  margin-top: clamp(3px, 0.8vw, 6px);
+  font-size: clamp(0.52rem, 1.8vw, 0.72rem);
+  font-weight: 600;
+  color: var(--brand-red);
+  letter-spacing: 0.01em;
+}
+
+.qr-label-back {
+  font-size: clamp(0.58rem, 2vw, 0.8rem);
+}
+
+/* Sombra suave proyectada debajo de la tarjeta flotante */
+.floor-shadow {
+  position: absolute;
+  bottom: -14%;
+  width: 82%;
+  height: 16px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0) 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Barra inferior discreta */
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(12px, 3vh, 24px);
+  text-align: center;
+}
+
+.hint-text {
+  font-size: clamp(0.72rem, 2.2vw, 0.84rem);
+  color: #666666;
+}
+
+.config-btn {
+  background: transparent;
+  border: 1px solid #DCDCDC;
+  color: var(--brand-red);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.config-btn:hover {
+  background-color: rgba(122, 28, 28, 0.06);
+  border-color: var(--brand-red);
+}
+
+/* Modal de edición de enlaces */
+.config-modal {
+  border: 1px solid #E2E2E2;
+  border-radius: 14px;
+  padding: 0;
+  width: min(90vw, 400px);
+  margin: auto;
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+}
+
+.config-modal::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+}
+
+.config-form h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--brand-red);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #CCCCCC;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--brand-red);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn-secondary,
+.btn-primary {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #F4F4F4;
+  border: 1px solid #DCDCDC;
+  color: #333333;
+}
+
+.btn-primary {
+  background: var(--brand-red);
+  border: 1px solid var(--brand-red);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--brand-red-alt);
+}
+
+/* Ajuste adicional para pantallas ultra compactas (< 350px) */
+@media (max-width: 350px) {
+  .tagline {
+    letter-spacing: 0;
+    font-size: 0.43rem;
+  }
+}

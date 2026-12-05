@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>FREvidence | Ubaldo Martínez Eslava</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="scene" id="scene">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Tarjeta digital FREvidence. Toca para voltear.">
+        <!-- Capas internas para grosor 3D en tono rojo vino (#7A1C1C) -->
+        <div class="card-edge edge-1"></div>
+        <div class="card-edge edge-2"></div>
+        <div class="card-edge edge-3"></div>
+        <div class="card-edge edge-4"></div>
+
+        <!-- CARA FRONTAL -->
+        <section class="card-face card-front" aria-label="Frente de la tarjeta">
+          <!-- Encabezado con Logotipo FREvidence -->
+          <header class="brand-header">
+            <div class="logo-box" aria-hidden="true">
+              <div class="binary-pattern"></div>
+              <svg class="fre-svg" viewBox="0 0 185 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Letra F -->
+                <path d="M12 10H54V17.5H20.5V40.5H50V48H20.5V78H12V10Z" fill="#FFFFFF"/>
+                <!-- Letra R -->
+                <path d="M70 10H98.5C113.5 10 122 18.2 122 30.2C122 40.6 115.2 48.2 103.5 50.1L123.5 78H113.2L94.3 51H78.5V78H70V10ZM78.5 17.5V43.5H97.8C108.2 43.5 113.4 38.2 113.4 30.3C113.4 22.3 108.2 17.5 97.8 17.5H78.5Z" fill="#FFFFFF"/>
+                <!-- Letra E -->
+                <path d="M138 10H180V17.5H146.5V39.8H176.5V47.3H146.5V70.5H180.5V78H138V10Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+
+            <div class="brand-text">
+              <span class="vidence-word">vidence</span>
+              <span class="tagline">Find &amp; Recovery of Evidence</span>
+            </div>
+          </header>
+
+          <!-- Cuerpo inferior: Datos de contacto a la izquierda + QR Sitio web a la derecha -->
+          <div class="front-body">
+            <div class="contact-info">
+              <h1 class="person-name">Ubaldo Martínez Eslava</h1>
+              <p class="person-role">Principal Partner</p>
+
+              <div class="contact-details">
+                <a
+                  href="mailto:ubaldo.martinez@frevidence.com"
+                  class="contact-link"
+                  onclick="event.stopPropagation()"
+                >
+                  ubaldo.martinez@frevidence.com
+                </a>
+                <a
+                  href="tel:+525537262540"
+                  class="contact-link"
+                  onclick="event.stopPropagation()"
+                >
+                  Cel. 55-3726-2540
+                </a>
+              </div>
+            </div>
+
+            <div class="qr-column-front">
+              <a
+                id="qr-web-link"
+                href="https://www.frevidence.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="qr-interactive"
+                aria-label="Abrir Sitio web de FREvidence"
+              >
+                <div class="qr-frame" id="qr-web-container"></div>
+                <span class="qr-label">Sitio web</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARA TRASERA -->
+        <section class="card-face card-back" aria-label="Reverso de la tarjeta">
+          <a
+            id="qr-office-link"
+            href="https://maps.google.com/?q=Ciudad+de+Mexico"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="qr-interactive qr-back-item"
+            aria-label="Abrir ubicación de Oficinas"
+          >
+            <div class="qr-frame qr-frame-back" id="qr-office-container"></div>
+            <span class="qr-label qr-label-back">Oficinas</span>
+          </a>
+        </section>
+      </div>
+
+      <!-- Sombra proyectada en la superficie blanca -->
+      <div class="floor-shadow" id="floor-shadow"></div>
+    </div>
+
+    <!-- Controles discretos inferiores -->
+    <div class="controls-bar">
+      <p class="hint-text" id="hint-text">Toca la tarjeta para voltear · Toca un QR para abrir enlace</p>
+     
+    <!-- Controles discretos inferiores  <button type="button" class="config-btn" id="open-config-btn">Editar enlaces QR</button> --> 
+    </div>
+  </main>
+
+  <!-- Modal opcional para actualizar los links de los QR
+  <dialog class="config-modal" id="config-modal">
+    <form method="dialog" class="config-form" id="config-form">
+      <h2>Enlaces de códigos QR</h2>
+      <label class="field">
+        <span>URL Sitio web (Frente)</span>
+        <input type="url" id="input-web-url" required placeholder="https://www.frevidence.com" />
+      </label>
+      <label class="field">
+        <span>URL Oficinas (Reverso)</span>
+        <input type="url" id="input-office-url" required placeholder="https://maps.google.com/..." />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancel-config-btn">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
+   -->
+
+  <!-- Librería QRCode.js desde CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
